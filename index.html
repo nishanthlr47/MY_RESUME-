@@ -1,0 +1,733 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Nishanth L R — Resume</title>
+<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=DM+Sans:ital,wght@0,300;0,400;0,500;0,600;1,300&family=DM+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  :root {
+    --ink: #111;
+    --ink-mid: #2a2a2a;
+    --ink-light: #666;
+    --ink-faint: #aaa;
+    --accent: #e03b2b;
+    --accent2: #f4ece9;
+    --rule: #e2e0db;
+    --bg: #f9f7f4;
+    --dark: #161514;
+    --dark2: #1e1c1a;
+  }
+
+  @media print {
+    body { background: white; }
+    .page { box-shadow: none; margin: 0; }
+  }
+
+  body {
+    background: #dad8d3;
+    font-family: 'DM Sans', sans-serif;
+    color: var(--ink);
+    min-height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: flex-start;
+    padding: 48px 20px;
+  }
+
+  .page {
+    width: 900px;
+    background: var(--bg);
+    box-shadow: 0 20px 80px rgba(0,0,0,0.22), 0 2px 8px rgba(0,0,0,0.1);
+    animation: fadeUp 0.6s cubic-bezier(.22,1,.36,1) both;
+  }
+
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(32px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  /* ── HERO HEADER ── */
+  .hero {
+    background: var(--dark);
+    padding: 0;
+    display: grid;
+    grid-template-columns: 1fr auto;
+    align-items: stretch;
+    overflow: hidden;
+  }
+
+  .hero-left {
+    padding: 48px 48px 40px;
+    border-right: 1px solid rgba(255,255,255,0.06);
+  }
+
+  .hero-eyebrow {
+    font-size: 10px;
+    font-weight: 500;
+    letter-spacing: 4px;
+    text-transform: uppercase;
+    color: var(--accent);
+    margin-bottom: 14px;
+  }
+
+  .hero-name {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 88px;
+    line-height: 0.88;
+    letter-spacing: 1px;
+    color: #fff;
+    margin-bottom: 20px;
+  }
+
+  .hero-name span {
+    color: var(--accent);
+  }
+
+  .hero-tagline {
+    font-size: 13px;
+    font-weight: 300;
+    font-style: italic;
+    color: rgba(255,255,255,0.45);
+    line-height: 1.6;
+    max-width: 380px;
+    border-left: 2px solid var(--accent);
+    padding-left: 14px;
+  }
+
+  .hero-right {
+    background: var(--dark2);
+    padding: 48px 40px;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    min-width: 240px;
+  }
+
+  .contact-item {
+    display: flex;
+    align-items: flex-start;
+    gap: 10px;
+    margin-bottom: 16px;
+    font-size: 11.5px;
+    color: rgba(255,255,255,0.6);
+    line-height: 1.4;
+    word-break: break-all;
+  }
+
+  .contact-item:last-child { margin-bottom: 0; }
+
+  .contact-item svg {
+    width: 13px;
+    height: 13px;
+    flex-shrink: 0;
+    margin-top: 1px;
+    color: var(--accent);
+    opacity: 0.9;
+  }
+
+  /* ── BODY LAYOUT ── */
+  .body {
+    display: grid;
+    grid-template-columns: 230px 1fr;
+  }
+
+  /* ── SIDEBAR ── */
+  .sidebar {
+    background: #f2f0ed;
+    border-right: 1px solid var(--rule);
+    padding: 36px 24px;
+    display: flex;
+    flex-direction: column;
+    gap: 28px;
+  }
+
+  .s-label {
+    font-size: 8.5px;
+    font-weight: 600;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+    color: var(--accent);
+    margin-bottom: 13px;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+
+  .s-label::after {
+    content: '';
+    flex: 1;
+    height: 1px;
+    background: rgba(224,59,43,0.2);
+  }
+
+  .skill-row {
+    margin-bottom: 14px;
+  }
+
+  .skill-cat {
+    font-size: 9.5px;
+    font-weight: 500;
+    letter-spacing: 1.5px;
+    text-transform: uppercase;
+    color: var(--ink-light);
+    margin-bottom: 7px;
+  }
+
+  .tags {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 4px;
+  }
+
+  .tag {
+    font-family: 'DM Mono', monospace;
+    font-size: 10px;
+    padding: 3px 8px;
+    border-radius: 2px;
+    line-height: 1.5;
+  }
+
+  .tag-dark {
+    background: var(--dark);
+    color: rgba(255,255,255,0.75);
+  }
+
+  .tag-accent {
+    background: rgba(224,59,43,0.1);
+    border: 1px solid rgba(224,59,43,0.25);
+    color: var(--accent);
+  }
+
+  .tag-light {
+    background: #e8e5e0;
+    color: var(--ink-light);
+  }
+
+  .lang-block {
+    display: flex;
+    flex-direction: column;
+    gap: 9px;
+  }
+
+  .lang-item {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+  }
+
+  .lang-name {
+    font-size: 12px;
+    font-weight: 500;
+    color: var(--ink-mid);
+  }
+
+  .lang-level {
+    font-size: 10px;
+    letter-spacing: 0.5px;
+    color: var(--ink-faint);
+  }
+
+  .lang-bar {
+    height: 2px;
+    background: #ddd;
+    margin-top: 4px;
+    border-radius: 1px;
+    overflow: hidden;
+  }
+
+  .lang-bar-fill {
+    height: 100%;
+    background: var(--accent);
+    border-radius: 1px;
+  }
+
+  /* ── MAIN ── */
+  .main {
+    padding: 36px 40px;
+    display: flex;
+    flex-direction: column;
+    gap: 28px;
+  }
+
+  .section-head {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin-bottom: 16px;
+  }
+
+  .section-head h2 {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 18px;
+    letter-spacing: 1.5px;
+    color: var(--ink);
+    white-space: nowrap;
+  }
+
+  .section-head::after {
+    content: '';
+    flex: 1;
+    height: 1px;
+    background: var(--rule);
+  }
+
+  /* Objective */
+  .objective {
+    background: var(--dark);
+    padding: 16px 20px;
+    font-size: 12.5px;
+    font-weight: 300;
+    font-style: italic;
+    line-height: 1.7;
+    color: rgba(255,255,255,0.7);
+    border-left: 3px solid var(--accent);
+    position: relative;
+  }
+
+  .objective::before {
+    content: '"';
+    font-family: 'Bebas Neue', serif;
+    font-size: 64px;
+    color: var(--accent);
+    opacity: 0.15;
+    position: absolute;
+    top: -8px;
+    left: 12px;
+    line-height: 1;
+  }
+
+  /* Education */
+  .edu-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    gap: 16px;
+    padding: 14px 16px;
+    background: #fff;
+    border: 1px solid var(--rule);
+    border-left: 3px solid var(--ink);
+  }
+
+  .edu-degree {
+    font-size: 13px;
+    font-weight: 600;
+    color: var(--ink);
+  }
+
+  .edu-school {
+    font-size: 12px;
+    color: var(--ink-light);
+    margin-top: 3px;
+  }
+
+  .edu-year {
+    font-family: 'DM Mono', monospace;
+    font-size: 11px;
+    color: var(--accent);
+    text-align: right;
+    flex-shrink: 0;
+  }
+
+  .edu-status {
+    font-size: 10.5px;
+    color: var(--ink-faint);
+    text-align: right;
+    margin-top: 3px;
+  }
+
+  /* Experience */
+  .exp-block {
+    padding-bottom: 18px;
+    border-bottom: 1px solid var(--rule);
+    margin-bottom: 0;
+  }
+
+  .exp-block:last-child {
+    padding-bottom: 0;
+    border-bottom: none;
+  }
+
+  .exp-top {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    margin-bottom: 3px;
+  }
+
+  .exp-role {
+    font-size: 13.5px;
+    font-weight: 600;
+    color: var(--ink);
+  }
+
+  .exp-period {
+    font-family: 'DM Mono', monospace;
+    font-size: 10px;
+    color: var(--accent);
+    flex-shrink: 0;
+    background: var(--accent2);
+    padding: 2px 8px;
+    border-radius: 2px;
+  }
+
+  .exp-org {
+    font-size: 11.5px;
+    color: var(--ink-light);
+    margin-bottom: 9px;
+  }
+
+  .exp-bullets {
+    list-style: none;
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+  }
+
+  .exp-bullets li {
+    font-size: 12px;
+    color: var(--ink-mid);
+    line-height: 1.55;
+    padding-left: 16px;
+    position: relative;
+  }
+
+  .exp-bullets li::before {
+    content: '';
+    position: absolute;
+    left: 0;
+    top: 8px;
+    width: 5px;
+    height: 1px;
+    background: var(--accent);
+  }
+
+  /* Projects */
+  .projects-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 10px;
+  }
+
+  .proj-card {
+    background: #fff;
+    border: 1px solid var(--rule);
+    border-top: 2px solid var(--ink);
+    padding: 13px 14px;
+    transition: border-top-color 0.2s;
+  }
+
+  .proj-card:hover {
+    border-top-color: var(--accent);
+  }
+
+  .proj-title {
+    font-size: 12.5px;
+    font-weight: 600;
+    color: var(--ink);
+    margin-bottom: 5px;
+    line-height: 1.35;
+  }
+
+  .proj-desc {
+    font-size: 11.5px;
+    color: var(--ink-light);
+    line-height: 1.55;
+    margin-bottom: 9px;
+  }
+
+  .proj-tags {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 4px;
+  }
+
+  /* Certifications & Activities */
+  .cert-strip {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    background: var(--dark);
+    padding: 11px 16px;
+    border-left: 3px solid var(--accent);
+    margin-bottom: 14px;
+  }
+
+  .cert-strip svg {
+    width: 14px;
+    height: 14px;
+    color: var(--accent);
+    flex-shrink: 0;
+  }
+
+  .cert-strip span {
+    font-size: 12px;
+    color: rgba(255,255,255,0.8);
+  }
+
+  .act-block { margin-bottom: 10px; }
+  .act-block:last-child { margin-bottom: 0; }
+
+  .act-title {
+    font-size: 13px;
+    font-weight: 600;
+    color: var(--ink);
+    margin-bottom: 4px;
+  }
+
+  .act-role {
+    font-size: 11px;
+    font-family: 'DM Mono', monospace;
+    color: var(--accent);
+    margin-bottom: 5px;
+  }
+
+  .act-desc {
+    font-size: 12px;
+    color: var(--ink-light);
+    line-height: 1.55;
+  }
+</style>
+</head>
+<body>
+<div class="page">
+
+  <!-- HERO -->
+  <div class="hero">
+    <div class="hero-left">
+      <div class="hero-eyebrow">ECE Undergraduate · Class of 2028</div>
+      <div class="hero-name">NISHANTH<br><span>L R</span></div>
+      <div class="hero-tagline">Embedded systems engineer &amp; graphic designer — I build circuits and craft brands.</div>
+    </div>
+    <div class="hero-right">
+      <div>
+        <div class="contact-item">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m2 7 10 7 10-7"/></svg>
+          nishanth.lr.2024.ece@rajalakshmi.edu.in
+        </div>
+        <div class="contact-item">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07A19.5 19.5 0 0 1 4.15 12a19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 3.06 1h3a2 2 0 0 1 2 1.72c.127.96.361 1.903.7 2.81a2 2 0 0 1-.45 2.11L7.09 8.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0 1 21 16z"/></svg>
+          +91 81242 95328
+        </div>
+        <div class="contact-item">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z"/><circle cx="12" cy="10" r="3"/></svg>
+          Chennai, Tamil Nadu
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- BODY -->
+  <div class="body">
+
+    <!-- SIDEBAR -->
+    <aside class="sidebar">
+
+      <div>
+        <div class="s-label">Languages</div>
+        <div class="lang-block">
+          <div>
+            <div class="lang-item">
+              <span class="lang-name">Tamil</span>
+              <span class="lang-level">Native</span>
+            </div>
+            <div class="lang-bar"><div class="lang-bar-fill" style="width:100%"></div></div>
+          </div>
+          <div>
+            <div class="lang-item">
+              <span class="lang-name">English</span>
+              <span class="lang-level">Proficient</span>
+            </div>
+            <div class="lang-bar"><div class="lang-bar-fill" style="width:82%"></div></div>
+          </div>
+        </div>
+      </div>
+
+      <div>
+        <div class="s-label">Technical</div>
+        <div class="skill-row">
+          <div class="skill-cat">Languages</div>
+          <div class="tags">
+            <span class="tag tag-accent">C</span>
+            <span class="tag tag-accent">C++</span>
+            <span class="tag tag-accent">Python</span>
+          </div>
+        </div>
+        <div class="skill-row">
+          <div class="skill-cat">EDA / Simulation</div>
+          <div class="tags">
+            <span class="tag tag-dark">KiCad</span>
+            <span class="tag tag-dark">LTspice</span>
+            <span class="tag tag-dark">QUCS</span>
+            <span class="tag tag-dark">MATLAB</span>
+          </div>
+        </div>
+        <div class="skill-row">
+          <div class="skill-cat">Hardware</div>
+          <div class="tags">
+            <span class="tag tag-dark">Arduino IDE</span>
+            <span class="tag tag-dark">Fusion 360</span>
+          </div>
+        </div>
+      </div>
+
+      <div>
+        <div class="s-label">Design</div>
+        <div class="tags">
+          <span class="tag tag-accent">Canva</span>
+          <span class="tag tag-accent">Photoshop</span>
+          <span class="tag tag-accent">Illustrator</span>
+        </div>
+      </div>
+
+      <div>
+        <div class="s-label">Domain</div>
+        <div class="tags">
+          <span class="tag tag-light">Embedded Systems</span>
+          <span class="tag tag-light">IoT</span>
+          <span class="tag tag-light">PCB Design</span>
+          <span class="tag tag-light">RF Circuits</span>
+          <span class="tag tag-light">3D Printing</span>
+          <span class="tag tag-light">Brand Design</span>
+          <span class="tag tag-light">Visual Communication</span>
+        </div>
+      </div>
+
+      <div>
+        <div class="s-label">Soft Skills</div>
+        <div class="tags">
+          <span class="tag tag-light">Event Planning</span>
+          <span class="tag tag-light">Team Coordination</span>
+          <span class="tag tag-light">Public Speaking</span>
+          <span class="tag tag-light">NSS Volunteering</span>
+        </div>
+      </div>
+
+    </aside>
+
+    <!-- MAIN -->
+    <main class="main">
+
+      <!-- Objective -->
+      <div class="objective">
+        Motivated 2nd-year ECE student with hands-on experience in embedded systems, IoT, PCB design, and RF circuits. I also design — from brand identities to social campaigns. Seeking an internship where technical depth meets creative thinking.
+      </div>
+
+      <!-- Education -->
+      <div class="section">
+        <div class="section-head"><h2>Education</h2></div>
+        <div class="edu-row">
+          <div>
+            <div class="edu-degree">B.E. — Electronics &amp; Communication Engineering</div>
+            <div class="edu-school">Rajalakshmi Engineering College, Chennai</div>
+          </div>
+          <div>
+            <div class="edu-year">2024 — 2028</div>
+            <div class="edu-status">2nd Year · Pursuing</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Experience -->
+      <div class="section">
+        <div class="section-head"><h2>Experience</h2></div>
+
+        <div class="exp-block" style="margin-bottom:18px">
+          <div class="exp-top">
+            <div class="exp-role">Embedded Systems &amp; IoT Trainee</div>
+            <div class="exp-period">Jan 2026 – Feb 2026</div>
+          </div>
+          <div class="exp-org">MSME Technology Centre, Guindy, Chennai · 6-Week Govt. Certified Program</div>
+          <ul class="exp-bullets">
+            <li>Completed intensive training in embedded systems and IoT technologies.</li>
+            <li>Built multiple mini-projects using Arduino Nano and ESP32 with various sensors.</li>
+            <li>Gained practical exposure to IoT protocols and wireless communication modules.</li>
+          </ul>
+        </div>
+
+        <div class="exp-block">
+          <div class="exp-top">
+            <div class="exp-role">Design &amp; Editorial Team Member</div>
+            <div class="exp-period">2024 – Present</div>
+          </div>
+          <div class="exp-org">Leo Club of Rajalakshmi Engineering College</div>
+          <ul class="exp-bullets">
+            <li>Active contributor in the Design &amp; Editorial team — collaborated on club-wide visual output including Instagram posts, stories, and event banners.</li>
+            <li>Personally designed the official club badge, which was adopted as the club's identity mark.</li>
+            <li>Used Canva, Photoshop, and Illustrator to support consistent branding across campaigns.</li>
+          </ul>
+        </div>
+      </div>
+
+      <!-- Projects -->
+      <div class="section">
+        <div class="section-head"><h2>Projects</h2></div>
+        <div class="projects-grid">
+
+          <div class="proj-card">
+            <div class="proj-title">FM Transmitter–Receiver System</div>
+            <div class="proj-desc">Built a complete RF chain — op-amp oscillator, FM audio modulation, RF transmission, and demodulation at receiver side.</div>
+            <div class="proj-tags">
+              <span class="tag tag-light">RF</span>
+              <span class="tag tag-light">Op-Amp</span>
+              <span class="tag tag-light">FM Modulation</span>
+            </div>
+          </div>
+
+          <div class="proj-card">
+            <div class="proj-title">Multi-Algorithm Cryptography System</div>
+            <div class="proj-desc">C-based encryption/decryption program combining layered cryptographic algorithms for enhanced data security.</div>
+            <div class="proj-tags">
+              <span class="tag tag-light">C</span>
+              <span class="tag tag-light">Cryptography</span>
+              <span class="tag tag-light">Algorithm Design</span>
+            </div>
+          </div>
+
+          <div class="proj-card">
+            <div class="proj-title">Touchless Calculator</div>
+            <div class="proj-desc">Gesture-controlled calculator using IR sensors and Arduino — contactless arithmetic for hygienic, touch-free interaction.</div>
+            <div class="proj-tags">
+              <span class="tag tag-light">Arduino</span>
+              <span class="tag tag-light">IR Sensors</span>
+              <span class="tag tag-light">Embedded C</span>
+            </div>
+          </div>
+
+          <div class="proj-card">
+            <div class="proj-title">Research Report — Famine</div>
+            <div class="proj-desc">Structured independent research on global famine — root causes, socioeconomic impact, and policy-level interventions.</div>
+            <div class="proj-tags">
+              <span class="tag tag-light">Research</span>
+              <span class="tag tag-light">Report Writing</span>
+              <span class="tag tag-light">Analysis</span>
+            </div>
+          </div>
+
+        </div>
+      </div>
+
+      <!-- Certifications & Activities -->
+      <div class="section">
+        <div class="section-head"><h2>Certifications &amp; Activities</h2></div>
+
+        <div class="cert-strip">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="8" r="6"/><path d="M15.477 12.89 17 22l-5-3-5 3 1.523-9.11"/></svg>
+          <span>Certificate of Completion — Embedded Systems &amp; IoT · MSME Guindy, 2026</span>
+        </div>
+
+        <div class="act-block">
+          <div class="act-title">Leo Club of Rajalakshmi Engineering College</div>
+          <div class="act-role">Design &amp; Editorial Team · 1 Year</div>
+          <div class="act-desc">Contributed as part of the design team responsible for the club's visual presence. Personally authored the club badge design — a key piece of the club's identity. Collaborated with teammates on social media content, event promotions, and campaign materials across platforms.</div>
+        </div>
+
+      </div>
+
+    </main>
+  </div>
+</div>
+</body>
+</html>
